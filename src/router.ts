@@ -55,7 +55,73 @@ const router = Router();
 
 router.get("/", getContacts);
 
+/**
+ * @swagger
+ * /api/contacts/{id}:
+ *  get:
+ *      summary: get one contact by ID
+ *      tags:
+ *          - Contacts
+ *      description: Return the contact according to the ID
+ *      parameters:
+ *        - in: path
+ *          name: id
+ *          description: The ID of the contact to retrieve
+ *          required: true
+ *          schema:
+ *              type: integer
+ *      responses:
+ *          200:
+ *              description: Successful response
+ *              content:
+ *                  application/json:
+ *                      schema:
+ *                          $ref: '#/components/schemas/Contact'
+ *          404:
+ *              description: Not found
+ *          400:
+ *              description: Bad Request - Invalid ID
+ */
+
 router.get("/:id", param("id").isInt().withMessage("ID no válido"), handleInputErrors, getByID);
+
+/**
+ * @swagger
+ * /api/contacts:
+ *  post:
+ *      summary: Creates a contact
+ *      tags:
+ *          - Contacts
+ *      description: Return a new record in the database
+ *      requestBody:
+ *          required: true
+ *          content:
+ *              application/json:
+ *                  schema:
+ *                      type: object
+ *                      properties:
+ *                          name:
+ *                              type: string
+ *                              example: "Juan Perez"
+ *                          phone:
+ *                              type: string
+ *                              example: "+5691234567"
+ *                          email:
+ *                              type: string
+ *                              example: "juan@mail.com"
+ *                          label:
+ *                              type: string
+ *                              example: "family"
+ *      responses:
+ *          201:
+ *              description: Contact created successfully
+ *              content:
+ *                  application/json:
+ *                      schema:
+ *                          $ref: '#/components/schemas/Contact'
+ *          400:
+ *              description: Bad Request - Invalid ID
+ */
 
 router.post(
     "/",
@@ -82,6 +148,53 @@ router.post(
     handleInputErrors,
     createContact
 );
+
+/**
+ * @swagger
+ * /api/contacts/{id}:
+ *  put:
+ *      summary: Updates a product with user input
+ *      tags:
+ *          - Contacts
+ *      description: Return the update product
+ *      parameters:
+ *        - in: path
+ *          name: id
+ *          description: The ID of the product to update
+ *          required: true
+ *          schema:
+ *              type: integer
+ *      requestBody:
+ *          required: true
+ *          content:
+ *              application/json:
+ *                  schema:
+ *                      type: object
+ *                      properties:
+ *                          name:
+ *                              type: string
+ *                              example: "Juan Perez"
+ *                          phone:
+ *                              type: string
+ *                              example: "+5691234567"
+ *                          email:
+ *                              type: string
+ *                              example: "juan@mail.com"
+ *                          label:
+ *                              type: string
+ *                              example: "family"
+ *      responses:
+ *          200:
+ *              description: Successful response
+ *              content:
+ *                  application/json:
+ *                      schema:
+ *                          $ref: '#/components/schemas/Contact'
+ *          404:
+ *              description: Not found
+ *          400:
+ *              description: Bad Request - Invalid ID
+ */
 
 router.put(
     "/:id",
@@ -110,6 +223,44 @@ router.put(
     updateOne
 );
 
+/**
+ * @swagger
+ * /api/contacts/{id}:
+ *  patch:
+ *      summary: updates contact label
+ *      tags:
+ *          - Contacts
+ *      description: returns the contact updated
+ *      parameters:
+ *        - in: path
+ *          name: id
+ *          description: The ID of the contact to update
+ *          required: true
+ *          schema:
+ *              type: integer
+ *      requestBody:
+ *          required: true
+ *          content:
+ *              application/json:
+ *                  schema:
+ *                      type: object
+ *                      properties:
+ *                          label:
+ *                              type: string
+ *                              example: "family"
+ *      responses:
+ *          200:
+ *              description: Contact updated successfully
+ *              content:
+ *                  application/json:
+ *                      schema:
+ *                          $ref: '#/components/schemas/Contact'
+ *          400:
+ *              description: Bad Request - invalid ID
+ *          404:
+ *              description: Not found
+ */
+
 router.patch(
     "/:id",
     param("id").isInt().withMessage("ID no válido"),
@@ -117,6 +268,35 @@ router.patch(
     handleInputErrors,
     patchLabel
 );
+
+/**
+ * @swagger
+ * /api/contacts/{id}:
+ *  delete:
+ *      summary: deletes a contact
+ *      tags:
+ *          - Contacts
+ *      description: Returns a confirmation message
+ *      parameters:
+ *        - in: path
+ *          name: id
+ *          description: The ID of the contact to delete
+ *          required: true
+ *          schema:
+ *              type: integer
+ *      responses:
+ *          200:
+ *              description: Contact deleted successfully
+ *              content:
+ *                  application/json:
+ *                      schema:
+ *                          type: string
+ *                          value: 'Contacto eliminado'
+ *          400:
+ *              description: Bad Request - invalid ID
+ *          404:
+ *              description: Not found
+ */
 
 router.delete("/:id", param("id").isInt().withMessage("ID no válido"), handleInputErrors, deleteOne);
 

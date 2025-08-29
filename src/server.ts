@@ -37,6 +37,6 @@ server.use(express.json());
 server.use(morgan("dev"));
 server.use("/api/contacts", router);
 
-// server.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSPEC, swaggerUIOptions));
+server.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSPEC, swaggerUIOptions));
 
 export default server;

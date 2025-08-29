@@ -3,7 +3,7 @@ import Contact from "../models/Contact.model";
 export const getContacts = async (req: Request, res: Response) => {
     try {
         const contacts = await Contact.findAll({
-            order: [["id", "DESC"]],
+            order: [["id", "ASC"]],
         });
         res.json({ data: contacts });
     } catch (error) {
@@ -59,7 +59,7 @@ export const patchLabel = async (req: Request, res: Response) => {
             return res.status(404).json({ error: "Contacto no encontrado" });
         }
 
-        contact.label = req.body;
+        contact.label = req.body.label;
         await contact.save();
 
         res.json({ data: contact });
@@ -79,8 +79,6 @@ export const deleteOne = async (req: Request, res: Response) => {
         await contact.destroy();
 
         res.json({ msg: "Contacto eliminado" });
-
-        res.json({ data: contact });
     } catch (error) {
         console.log(error);
     }

@@ -5,13 +5,60 @@ import { handleInputErrors } from "./middleware";
 
 const router = Router();
 
+/**
+ * @swagger
+ * components:
+ *  schemas:
+ *      Contact:
+ *          type: object
+ *          properties:
+ *              id:
+ *                  type: integer
+ *                  description: Contact ID\
+ *                  example: 1
+ *              name:
+ *                  type: string
+ *                  description: Contact name
+ *                  example: Juan Perez
+ *              phone:
+ *                  type: string
+ *                  description: Contact Phone
+ *                  example: +5691234567
+ *              email:
+ *                  type: string
+ *                  description: Contact email
+ *                  example: "juan@mail.com"
+ *              label:
+ *                  type: string
+ *                  description: Contact related
+ *                  example: family
+ */
+
+/**
+ * @swagger
+ * /api/contacts:
+ *  get:
+ *      summary: Get a list of contacts
+ *      tags:
+ *          - Contacts
+ *      description: Return the list of contacts
+ *      responses:
+ *          200:
+ *              description: Successful response
+ *              content:
+ *                  application/json:
+ *                      schema:
+ *                          type: array
+ *                          items:
+ *                              $ref: '#/components/schemas/Contact'
+ */
+
 router.get("/", getContacts);
 
 router.get("/:id", param("id").isInt().withMessage("ID no válido"), handleInputErrors, getByID);
 
 router.post(
     "/",
-    param("id").isInt().withMessage("ID no válido"),
     body("name")
         .notEmpty()
         .withMessage("El nombre es obligatorio")
@@ -27,7 +74,11 @@ router.post(
         .withMessage("El correo es obligatorio")
         .matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/)
         .withMessage("El campo debe tener un email válido"),
-    body("label").notEmpty().withMessage("La etiqueta es obligatoria"),
+    body("label")
+        .notEmpty()
+        .withMessage("La etiqueta es obligatoria")
+        .matches(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/)
+        .withMessage("El campo debe tener una etiqueta válida"),
     handleInputErrors,
     createContact
 );

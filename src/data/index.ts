@@ -12,6 +12,6 @@ const clearDB = async () => {
     }
 };
 
-if (process.argv[2] === "clear") {
+if (process.argv[2] === "--clear") {
     clearDB();
 }

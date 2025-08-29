@@ -85,6 +85,7 @@ router.post(
 
 router.put(
     "/:id",
+    param("id").isInt().withMessage("ID no válido"),
     body("name")
         .notEmpty()
         .withMessage("El nombre es obligatorio")
@@ -100,7 +101,11 @@ router.put(
         .withMessage("El correo es obligatorio")
         .matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/)
         .withMessage("El campo debe tener un email válido"),
-    body("label").notEmpty().withMessage("La etiqueta es obligatoria"),
+    body("label")
+        .notEmpty()
+        .withMessage("La etiqueta es obligatoria")
+        .matches(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/)
+        .withMessage("El campo debe tener una etiqueta válida"),
     handleInputErrors,
     updateOne
 );

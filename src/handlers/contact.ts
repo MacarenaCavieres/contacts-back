@@ -51,7 +51,7 @@ export const updateOne = async (req: Request, res: Response) => {
     }
 };
 
-export const patchLabel = async (req: Request, res: Response) => {
+export const patchFavorite = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
         const contact = await Contact.findByPk(id);
@@ -59,7 +59,7 @@ export const patchLabel = async (req: Request, res: Response) => {
             return res.status(404).json({ error: "Contacto no encontrado" });
         }
 
-        contact.label = req.body.label;
+        contact.favorite = contact.dataValues.favorite;
         await contact.save();
 
         res.json({ data: contact });

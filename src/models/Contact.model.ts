@@ -23,6 +23,11 @@ class Contact extends Model {
         type: DataType.STRING(20),
     })
     declare label: string;
+
+    @Column({
+        type: DataType.BOOLEAN(),
+    })
+    declare favorite: boolean;
 }
 
 export default Contact;

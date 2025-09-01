@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createContact, deleteOne, getByID, getContacts, patchLabel, updateOne } from "./handlers/contact";
+import { createContact, deleteOne, getByID, getContacts, patchFavorite, updateOne } from "./handlers/contact";
 import { body, param } from "express-validator";
 import { handleInputErrors } from "./middleware";
 
@@ -145,6 +145,11 @@ router.post(
         .withMessage("La etiqueta es obligatoria")
         .matches(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/)
         .withMessage("El campo debe tener una etiqueta válida"),
+    body("favorite")
+        .notEmpty()
+        .withMessage("La etiqueta es obligatoria")
+        .isBoolean()
+        .withMessage("El tipo de valor que soporta el campo es boolean"),
     handleInputErrors,
     createContact
 );
@@ -219,6 +224,11 @@ router.put(
         .withMessage("La etiqueta es obligatoria")
         .matches(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/)
         .withMessage("El campo debe tener una etiqueta válida"),
+    body("favorite")
+        .notEmpty()
+        .withMessage("La etiqueta es obligatoria")
+        .isBoolean()
+        .withMessage("El tipo de valor que soporta el campo es boolean"),
     handleInputErrors,
     updateOne
 );
@@ -264,9 +274,9 @@ router.put(
 router.patch(
     "/:id",
     param("id").isInt().withMessage("ID no válido"),
-    body("label").notEmpty().withMessage("El campo etiqueta no puede estar vacío"),
+    body("favorite").notEmpty().withMessage("El campo favorito no puede estar vacío"),
     handleInputErrors,
-    patchLabel
+    patchFavorite
 );
 
 /**

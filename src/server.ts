@@ -10,7 +10,7 @@ import morgan from "morgan";
 export async function connectDB() {
     try {
         await db.authenticate();
-        db.sync();
+        db.sync({ alter: true });
         console.log("conexion exitosa a db");
     } catch (error) {
         console.log(error);

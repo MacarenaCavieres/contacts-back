@@ -145,11 +145,6 @@ router.post(
         .withMessage("La etiqueta es obligatoria")
         .matches(/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/)
         .withMessage("El campo debe tener una etiqueta válida"),
-    body("favorite")
-        .notEmpty()
-        .withMessage("La etiqueta es obligatoria")
-        .isBoolean()
-        .withMessage("El tipo de valor que soporta el campo es boolean"),
     handleInputErrors,
     createContact
 );
@@ -226,7 +221,7 @@ router.put(
         .withMessage("El campo debe tener una etiqueta válida"),
     body("favorite")
         .notEmpty()
-        .withMessage("La etiqueta es obligatoria")
+        .withMessage("Si es favorito es obligatoria")
         .isBoolean()
         .withMessage("El tipo de valor que soporta el campo es boolean"),
     handleInputErrors,
@@ -271,13 +266,7 @@ router.put(
  *              description: Not found
  */
 
-router.patch(
-    "/:id",
-    param("id").isInt().withMessage("ID no válido"),
-    body("favorite").notEmpty().withMessage("El campo favorito no puede estar vacío"),
-    handleInputErrors,
-    patchFavorite
-);
+router.patch("/:id", param("id").isInt().withMessage("ID no válido"), handleInputErrors, patchFavorite);
 
 /**
  * @swagger
